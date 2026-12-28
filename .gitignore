@@ -1,0 +1,5 @@
+.salt
+raw/
+*ids*.json
+links.json
+__pycache__/
