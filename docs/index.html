@@ -53,10 +53,10 @@ let D,M,PRO=[],REC=[],RES=[],S={},yr='all',sort='w',page=0;
 const pct=(w,n)=>n?Math.round(100*w/n):0,yOf=t=>new Date(t*6e4).getFullYear(),fmt=n=>n.toLocaleString('en-US'),s1=(n,w)=>`${fmt(n)} ${w}${n==1?'':w=='match'||w=='pro match'?'es':'s'}`;
 const day=t=>new Date(t*6e4).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
 // clan colours: [background, text, border]
-const CC={DAWN:['#c8922a','#1c1200'],SPSH:['#16308f','#fff','#5f7fe0'],MOP:['#7a35e0','#fff'],PRISM:['#d81f33','#fff'],GOON:['#35b84b','#06180a'],SOL:['#ffd92e','#1d1800'],SURGE:['#86d6ff','#04202e']};
+const CC={DAWN:['#c8922a','#1c1200'],SPSH:['#16308f','#fff','#5f7fe0'],MOP:['#7a35e0','#fff'],PRISM:['#d81f33','#fff'],GOON:['#35b84b','#06180a'],SOL:['#ffd92e','#1d1800'],SURGE:['#86d6ff','#04202e'],'TALON':["#0e7c70", "#fff"],'AOG':["#ff8a2b", "#1f0d00"],'EVAC':["#eceff2", "#14171a"],'KAOS':["#ff5fae", "#2b0016"],'CSO':["#8b5a2b", "#fff"],'LMK':["#c4ee3a", "#151b00"],'LANCR':["#5e1020", "#fff", "#c4485f"],'RHRM':["#ffb3a7", "#33100a"],'RDX':["#56616f", "#fff", "#8f9baa"],'RVN':["#050505", "#fff", "#8b939c"],'1TAP':["#1fdcae", "#00231a"],'U4B':["#e25cf5", "#260030"],'RIVER':["#2563eb", "#fff"],'ADF':["#5d6b2a", "#fff", "#93a552"],TQK:['#b9a5f5','#1a0f3d'],VRT:['#0b4a50','#fff','#3fa3ad'],'TKDWN':["#e6cf9c", "#241a04"]};
 const SAME={VGSRG:'SURGE'};
 const chip=c=>CC[c]?`<span class="chip" style="background:${CC[c][0]};color:${CC[c][1]};border-color:${CC[c][2]||CC[c][0]}">${c}</span>`:esc(c);
-const nameH=s=>{const m=s.match(/[\[({|]\s*([A-Za-z0-9]{2,8})\s*[\])}|]/)||s.match(/^(MOP)\b/),t=m&&m[1].toUpperCase(),c=SAME[t]||t;if(!CC[c])return esc(s);const rest=(s.slice(0,m.index)+s.slice(m.index+m[0].length)).trim();return chip(c)+(rest?' '+esc(rest):'')};
+const nameH=s=>{const m=s.match(/[\[({|]\s*([A-Za-z0-9]{2,8})\s*[\])}|]/)||s.match(/^(MOP|Talon)\b/),t=m&&m[1].toUpperCase(),c=SAME[t]||t;if(!CC[c])return esc(s);const rest=(s.slice(0,m.index)+s.slice(m.index+m[0].length)).trim();return chip(c)+(rest?' '+esc(rest):'')};
 let TIT={roles:{},events:[],ranked:[]},CUPS={};
 const CODE={s25w:'Y3S4',s25su:'Y3S3',s25sp:'Y3S2',s25wi:'Y3S1',s24:'Y2S3',s23:'Y1S3'},CHAMP={s24:'SURGE',s23:'TALON'}; // the two titles without a posted final, from Discord champ roles
 const medI=`<svg class="cup med" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 1h4l1 3 1-3h4l-2.600 6.200a6 6 0 1 1-4.800 0zM10 9.200l-1 2.100-2.300.3 1.700 1.600-.4 2.300 2-1.100 2 1.100-.4-2.300 1.700-1.600-2.300-.3z"/></svg>`;
